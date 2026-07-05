@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:rgba(255,255,255,.06);
+      --text:#e8eefc;
+      --muted:rgba(232,238,252,.72);
+      --line:rgba(232,238,252,.14);
+      --brand:#7c5cff;
+      --brand2:#21d4fd;
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue";
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,.22), transparent 55%),
+        radial-gradient(900px 500px at 85% 25%, rgba(33,212,253,.18), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom:1px solid var(--line);
+    }
+    nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 30px rgba(124,92,255,.35);
+    }
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap}
+    .navlinks a{
+      padding:10px 12px; border-radius:12px;
+      border:1px solid transparent;
+      color:var(--muted);
+      font-weight:600;
+      transition:.2s ease;
+    }
+    .navlinks a:hover{
+      border-color: var(--line);
+      color:var(--text);
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Hero */
+    .hero{padding:56px 0 30px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-main{padding:26px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+      font-weight:700;
+      font-size:14px;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:50%;
+      background: var(--brand2);
+      box-shadow: 0 0 0 6px rgba(33,212,253,.12);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height:1.15;
+    }
+    .lead{color:var(--muted); font-size:16.5px; max-width:62ch; margin:0 0 18px}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:800;
+      transition:.2s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(124,92,255,.45)}
+    .btn.primary{
+      border-color: rgba(124,92,255,.45);
+      background: linear-gradient(135deg, rgba(124,92,255,.35), rgba(33,212,253,.22));
+    }
+    .hero-side{padding:18px}
+    .profile{
+      display:flex; gap:14px; align-items:center;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .avatar{
+      width:56px; height:56px; border-radius:18px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 40%),
+        linear-gradient(135deg, rgba(124,92,255,.85), rgba(33,212,253,.75));
+      border:1px solid rgba(255,255,255,.18);
+      flex:0 0 auto;
+    }
+    .profile h3{margin:0; font-size:16px}
+    .profile p{margin:3px 0 0; color:var(--muted); font-weight:650; font-size:13.5px}
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px; margin-top:14px;
+    }
+    .stat{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-weight:650; font-size:13.5px}
+
+    /* Sections */
+    section{padding:26px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:14px;
+    }
+    .section-title h2{margin:0; font-size:22px}
+    .section-title p{margin:0; color:var(--muted); font-weight:650}
+    .grid-2{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+    @media (max-width: 900px){.grid-2{grid-template-columns:1fr}}
+
+    .about{padding:18px}
+    .about p{margin:10px 0 0; color:var(--muted); font-weight:600}
+
+    /* Projects */
+    .projects{padding:18px}
+    .filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+    .chip{
+      padding:9px 12px; border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background: rgba(255,255,255,.02);
+      font-weight:800; font-size:13.5px;
+    }
+    .project-grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    @media (max-width: 1000px){.project-grid{grid-template-columns: repeat(2, 1fr)}}
+    @media (max-width: 650px){.project-grid{grid-template-columns: 1fr}}
+    .project{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      transition:.2s ease;
+      min-height:150px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .project:hover{transform: translateY(-2px); border-color: rgba(124,92,255,.42)}
+    .thumb{
+      height:44px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(124,92,255,.28), rgba(33,212,253,.16));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .project h3{margin:0; font-size:15.5px}
+    .project p{margin:0; color:var(--muted); font-weight:650; font-size:13.5px}
+    .tag-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto}
+    .tag{
+      padding:7px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-weight:800;
+      font-size:12.5px;
+      background: rgba(255,255,255,.02);
+    }
+
+    /* Skills */
+    .skills{padding:18px}
+    .skill-list{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 900px){.skill-list{grid-template-columns:1fr}}
+    .skill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      border-radius:16px;
+      padding:14px;
+    }
+    .skill-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .skill b{font-size:14.5px}
+    .skill em{font-style:normal; color:var(--muted); font-weight:800; font-size:13px}
+    .bar{
+      margin-top:10px;
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block; height:100%;
+      width: var(--w);
+      background: linear-gradient(90deg, rgba(124,92,255,.9), rgba(33,212,253,.85));
+      border-radius:999px;
+    }
+
+    /* Contact */
+    .contact{padding:18px}
+    form{display:grid; gap:12px; margin-top:10px}
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 650px){.row{grid-template-columns:1fr}}
+    label{font-weight:800; color:var(--muted); font-size:13.5px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color:var(--text);
+      outline:none;
+      font-weight:650;
+    }
+    input:focus, textarea:focus{
+      border-color: rgba(124,92,255,.55);
+      box-shadow: 0 0 0 4px rgba(124,92,255,.14);
+    }
+    textarea{min-height:110px; resize: vertical}
+    .fineprint{color:var(--muted); font-weight:650; font-size:13px; margin-top:6px}
+
+    footer{
+      padding:28px 0 50px;
+      color:var(--muted);
+      font-weight:700;
+      border-top:1px solid var(--line);
+      margin-top:20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>MY <span style="color:var(--brand2)">PORTFOLIO</span></div>
+        </div>
+
+        <div class="navlinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <div id="home" class="hero">
+      <div class="hero-grid">
+        <div class="card hero-main">
+          <span class="pill"><span class="dot"></span> Available for freelance</span>
+          <h1>Salom, men <span style="color:var(--brand2)">Front-end</span> dasturchiman.</h1>
+          <p class="lead">
+            Men zamonaviy va tez ishlaydigan web-saytlar yarataman. Dizayn → UI → kod — hammasi bitta yondashuvda.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#projects">Loyihalarim</a>
+            <a class="btn" href="#contact">Xabar yuborish</a>
+            <a class="btn" href="mailto:you@example.com">you@example.com</a>
+          </div>
+
+          <p class="fineprint">
+            * Bu — demo kontent. Keyin o‘zingizning matn, rasm va linklaringizni almashtirib beraman.
+          </p>
+        </div>
+
+        <aside class="card hero-side">
+          <div class="profile">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <h3>Ism Familiya</h3>
+              <p>Shahar • Web Developer</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <b>3+ </b><span>yil tajriba</span>
+            </div>
+            <div class="stat">
+              <b>10+ </b><span>loyiha</span>
+            </div>
+            <div class="stat">
+              <b>HTML/CSS</b><span>UI asos</span>
+            </div>
+            <div class="stat">
+              <b>JS</b><span>interaktiv</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ABOUT + PROJECTS -->
+    <section id="about" class="grid-2">
+      <div class="card about">
+        <div class="section-title">
+          <h2>About</h2>
+          <p>Qisqacha</p>
+        </div>
+        <p>
+          Men foydalanuvchi tajribasiga (UX) e’tibor beraman: tez yuklanadigan sahifalar, toza dizayn va aniq
+          funksionallik. WordPress emas — kod bilan.
+        </p>
+        <p>
+          Hozirda: responsive web dizayn, UI komponentlar, mini-apps va portofolio saytlar.
+        </p>
+      </div>
+
+      <div id="projects" class="card projects">
+        <div class="section-title">
+          <h2>Projects</h2>
+          <p>Tanlangan ishlar</p>
+        </div>
+
+        <div class="filters" aria-label="filters">
+          <span class="chip">All</span>
+          <span class="chip">Front-end</span>
+          <span class="chip">UI</span>
+          <span class="chip">Landing</span>
+        </div>
+
+        <div class="project-grid">
+          <article class="project">
+            <div class="thumb" aria-hidden="true"></div>
+            <h3>Portfolio Landing</h3>
+            <p>Modern landing + responsive layout</p>
+            <div class="tag-row">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="thumb" aria-hidden="true" style="background:linear-gradient(135deg, rgba(33,212,253,.26), rgba(124,92,255,.16));"></div>
+            <h3>To-do App</h3>
+            <p>Interaktiv vazifalar ro‘yxati</p>
+            <div class="tag-row">
+              <span class="tag">JavaScript</span><span class="tag">UI</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="thumb" aria-hidden="true" style="background:linear-gradient(135deg, rgba(124,92,255,.22), rgba(255,255,255,.06));"></div>
+            <h3>Blog UI</h3>
+            <p>Card-based blog layout va filtrlar</p>
+            <div class="tag-row">
+              <span class="tag">Design</span><span class="tag">CSS</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="thumb" aria-hidden="true" style="background:linear-gradient(135deg, rgba(33,212,253,.22), rgba(255,255,255,.06));"></div>
+            <h3>E-commerce Mock</h3>
+            <p>Katalog UI + product cardlar</p>
+            <div class="tag-row">
+              <span class="tag">UI</span><span class="tag">Responsive</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="thumb" aria-hidden="true"></div>
+            <h3>Dashboard</h3>
+            <p>Statlar va grafiksiz panel layout</p>
+            <div class="tag-row">
+              <span class="tag">Layout</span><span class="tag">Flex/Grid</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="thumb" aria-hidden="true" style="background:linear-gradient(135deg, rgba(124,92,255,.25), rgba(33,212,253,.18));"></div>
+            <h3>Contact Page</h3>
+            <p>Chiroyli contact form va UX</p>
+            <div class="tag-row">
+              <span class="tag">Form</span><span class="tag">UX</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS + CONTACT -->
+    <section class="grid-2" style="padding-top:0">
+      <div id="skills" class="card skills">
+        <div class="section-title">
+          <h2>Skills</h2>
+          <p>Reyting</p>
+        </div>
+
+        <div class="skill-list">
+          <div class="skill">
+            <div class="skill-top">
+              <b>HTML</b><em>90%</em>
+            </div>
+            <div class="bar"><i style="--w:90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top">
+              <b>CSS (Responsive)</b><em>85%</em>
+            </div>
+            <div class="bar"><i style="--w:85%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top">
+              <b>JavaScript</b><em>78%</em>
+            </div>
+            <div class="bar"><i style="--w:78%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="skill-top">
+              <b>UI/UX</b><em>80%</em>
+            </div>
+            <div class="bar"><i style="--w:80%"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="contact" class="card contact">
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p>Yozing</p>
+        </div>
+
+        <form onsubmit="return false;">
+          <div class="row">
+            <div>
+              <label>Ism</label>
+              <input placeholder="Masalan: Alisher" />
+            </div>
+            <div>
+              <label>Email</label>
+              <input type="email" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div>
+            <label>Mavzu</label>
+            <input placeholder="Masalan: Portfolio bo‘yicha loyiha" />
+          </div>
+
+          <div>
+            <label>Xabar</label>
+            <textarea placeholder="Qisqacha ma’lumot yozing..."></textarea>
+          </div>
+
+          <button class="btn primary" type="submit">Jo‘natish</button>
+          <div class="fineprint">Bu demo. Xohlasangiz, keyin backend (masalan, emailga yuborish) qilib beraman.</div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        © <span id="year"></span> Ism Familiya • All rights reserved.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
